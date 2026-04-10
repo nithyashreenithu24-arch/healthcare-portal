@@ -1,0 +1,94 @@
+// Version: 1.0.0
+type AppointmentId__629999472 = Id__389469852;
+type AppointmentStatus__949193971 = {#cancelled; #confirmed; #pending};
+type Appointment__77617247 =
+  {
+    createdAt : Timestamp__301639476;
+    date : Text;
+    doctorId : DoctorId__23217246;
+    id : AppointmentId__629999472;
+    patientEmail : Text;
+    patientName : Text;
+    patientPhone : Text;
+    reason : Text;
+    status : AppointmentStatus__949193971;
+    time : Text
+  };
+type Availability__24518562 =
+  {dayOfWeek : Text; endTime : Text; startTime : Text};
+type ClinicInfo__284508528 =
+  {
+    address : Text;
+    clinicName : Text;
+    contactEmail : Text;
+    contactPhone : Text;
+    hours : Text
+  };
+type DoctorId__23217246 = Id__389469852;
+type Doctor__468753071 =
+  {
+    availability : [Availability__24518562];
+    bio : Text;
+    contactEmail : Text;
+    contactPhone : Text;
+    id : DoctorId__23217246;
+    name : Text;
+    specialty : Text
+  };
+type HealthTipId__588233380 = Id__389469852;
+type HealthTip__680927642 =
+  {
+    category : Text;
+    content : Text;
+    description : Text;
+    id : HealthTipId__588233380;
+    title : Text
+  };
+type Id__389469852 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__301639476 = Int;
+actor {
+  stable appointments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Appointment__77617247]];
+      var elementIndex : Nat__490723111
+    };
+  stable clinicInfoRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ??ClinicInfo__284508528]];
+      var elementIndex : Nat__490723111
+    };
+  stable doctors :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Doctor__468753071]];
+      var elementIndex : Nat__490723111
+    };
+  stable healthTips :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HealthTip__680927642]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextAppointmentIdRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextDoctorIdRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextHealthTipIdRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,21 @@
+{
+  "overview": "A modern healthcare portfolio website featuring a home landing page, browsable health tips, searchable doctor directory with profiles, and an appointment booking system. Includes backend storage for patients, doctors, and management records.",
+  "features": [
+    "Home landing page with hero section and healthcare branding",
+    "Health Tips section with category filtering",
+    "Doctor Directory with profiles, specialties, and search",
+    "Appointment Booking form with confirmation",
+    "Backend storage for patients, doctors, and clinic management",
+    "External healthcare resource link",
+    "Fully responsive for mobile and desktop"
+  ],
+  "category": "productivity",
+  "tags": [
+    "healthcare",
+    "portfolio",
+    "doctors",
+    "appointments",
+    "health-tips"
+  ],
+  "last_updated": "2026-04-10T09:34:01.412Z"
+}

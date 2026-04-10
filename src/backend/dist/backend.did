@@ -1,0 +1,102 @@
+type Timestamp = int;
+type HealthTipInput = 
+ record {
+   category: text;
+   content: text;
+   description: text;
+   title: text;
+ };
+type HealthTipId = nat;
+type HealthTip = 
+ record {
+   category: text;
+   content: text;
+   description: text;
+   id: HealthTipId;
+   title: text;
+ };
+type DoctorInput = 
+ record {
+   availability: vec Availability;
+   bio: text;
+   contactEmail: text;
+   contactPhone: text;
+   name: text;
+   specialty: text;
+ };
+type DoctorId = nat;
+type Doctor = 
+ record {
+   availability: vec Availability;
+   bio: text;
+   contactEmail: text;
+   contactPhone: text;
+   id: DoctorId;
+   name: text;
+   specialty: text;
+ };
+type ClinicInfo = 
+ record {
+   address: text;
+   clinicName: text;
+   contactEmail: text;
+   contactPhone: text;
+   hours: text;
+ };
+type Availability = 
+ record {
+   dayOfWeek: text;
+   endTime: text;
+   startTime: text;
+ };
+type AppointmentStatus = 
+ variant {
+   cancelled;
+   confirmed;
+   pending;
+ };
+type AppointmentInput = 
+ record {
+   date: text;
+   doctorId: DoctorId;
+   patientEmail: text;
+   patientName: text;
+   patientPhone: text;
+   reason: text;
+   time: text;
+ };
+type AppointmentId = nat;
+type Appointment = 
+ record {
+   createdAt: Timestamp;
+   date: text;
+   doctorId: DoctorId;
+   id: AppointmentId;
+   patientEmail: text;
+   patientName: text;
+   patientPhone: text;
+   reason: text;
+   status: AppointmentStatus;
+   time: text;
+ };
+service : {
+  addDoctor: (input: DoctorInput) -> (Doctor);
+  addHealthTip: (input: HealthTipInput) -> (HealthTip);
+  bookAppointment: (input: AppointmentInput) -> (Appointment);
+  cancelAppointment: (id: AppointmentId) -> (bool);
+  deleteDoctor: (id: DoctorId) -> (bool);
+  deleteHealthTip: (id: HealthTipId) -> (bool);
+  getAppointment: (id: AppointmentId) -> (opt Appointment) query;
+  getAvailableSlots: (doctorId: DoctorId, date: text) -> (vec text) query;
+  getClinicInfo: () -> (opt ClinicInfo) query;
+  getDoctor: (id: DoctorId) -> (opt Doctor) query;
+  getHealthTip: (id: HealthTipId) -> (opt HealthTip) query;
+  listAppointments: () -> (vec Appointment) query;
+  listAppointmentsByDoctor: (doctorId: nat) -> (vec Appointment) query;
+  listDoctors: () -> (vec Doctor) query;
+  listHealthTips: () -> (vec HealthTip) query;
+  listHealthTipsByCategory: (category: text) -> (vec HealthTip) query;
+  setClinicInfo: (input: ClinicInfo) -> ();
+  updateDoctor: (id: DoctorId, input: DoctorInput) -> (bool);
+  updateHealthTip: (id: HealthTipId, input: HealthTipInput) -> (bool);
+}
